@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Personal Contact Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+
+    body{
+      font-family:'Inter', system-ui;
+      background:#000;
+      background-image:url('https://i.pinimg.com/564x/4c/66/51/4c6651c720953581a27977b7c3869101.jpg');
+      background-size:cover;
+      background-position:center;
+      background-attachment:fixed;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      overflow:hidden;
+      position:relative;
+    }
+
+    body::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      right:0;
+      bottom:0;
+      background:radial-gradient(circle at 50% 50%, rgba(138,43,226,0.15), transparent 70%);
+      pointer-events:none;
+    }
+
+    .card-wrap{
+      width:420px;
+      border-radius:30px;
+      overflow:hidden;
+      background:rgba(10,10,20,0.5);
+      backdrop-filter:blur(30px) saturate(200%);
+      box-shadow: 
+        0 20px 60px rgba(0,0,0,0.6),
+        0 0 0 1px rgba(255,255,255,0.1),
+        inset 0 0 40px rgba(138,43,226,0.1);
+      position:relative;
+      min-height:620px;
+      animation:cardFloat 6s ease-in-out infinite, fadeIn 1s ease-out;
+      border:1px solid rgba(255,255,255,0.1);
+    }
+
+    @keyframes cardFloat{
+      0%, 100%{transform:translateY(0px) rotateX(0deg)}
+      50%{transform:translateY(-10px) rotateX(1deg)}
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0;transform:translateY(40px) scale(0.95)}
+      to{opacity:1;transform:translateY(0) scale(1)}
+    }
+
+    .card-inner{
+      background:linear-gradient(180deg, 
+        rgba(15,15,30,0.97) 0%, 
+        rgba(20,10,30,0.98) 50%,
+        rgba(10,5,25,0.99) 100%);
+      border-top-left-radius:35px;
+      border-top-right-radius:35px;
+      padding:140px 36px 48px 36px;
+      margin-top:170px;
+      box-shadow: 
+        0 -30px 60px rgba(0,0,0,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+      border-top:1px solid rgba(138,43,226,0.3);
+      position:relative;
+      z-index:2;
+    }
+
+    .card-inner::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      right:0;
+      height:100px;
+      background:radial-gradient(ellipse at top, rgba(138,43,226,0.2), transparent);
+      pointer-events:none;
+    }
+
+    .hero{
+      height:170px;
+      width:100%;
+      position:absolute;
+      top:0;
+      left:0;
+      background:linear-gradient(135deg, 
+        rgba(138,43,226,0.4) 0%, 
+        rgba(75,0,130,0.5) 30%,
+        rgba(106,13,173,0.4) 60%, 
+        rgba(25,25,112,0.4) 100%);
+      backdrop-filter:blur(20px);
+      overflow:hidden;
+      z-index:1;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      top:-50%;
+      left:-50%;
+      width:200%;
+      height:200%;
+      background:
+        radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px),
+        radial-gradient(circle, rgba(138,43,226,0.2) 1px, transparent 1px);
+      background-size:60px 60px, 40px 40px;
+      background-position:0 0, 30px 30px;
+      animation:moveStars 80s linear infinite;
+    }
+
+    .hero::after{
+      content:'';
+      position:absolute;
+      top:0;
+      left:-100%;
+      width:200%;
+      height:100%;
+      background:linear-gradient(90deg, 
+        transparent, 
+        rgba(255,255,255,0.15), 
+        transparent);
+      animation:shimmer 4s infinite;
+    }
+
+    @keyframes shimmer{
+      0%{left:-100%}
+      100%{left:100%}
+    }
+
+    @keyframes moveStars{
+      from{transform:translate(0,0) rotate(0deg)}
+      to{transform:translate(60px,60px) rotate(360deg)}
+    }
+
+    .avatar-wrap{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      top:85px;
+      width:150px;
+      height:150px;
+      border-radius:50%;
+      background:linear-gradient(135deg, 
+        rgba(138,43,226,0.5), 
+        rgba(75,0,130,0.6),
+        rgba(106,13,173,0.5));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 
+        0 15px 50px rgba(138,43,226,0.6), 
+        0 0 80px rgba(138,43,226,0.4),
+        0 0 0 8px rgba(10,10,20,0.3),
+        inset 0 0 30px rgba(138,43,226,0.3);
+      border:5px solid rgba(255,255,255,0.15);
+      animation:avatarGlow 4s ease-in-out infinite, avatarFloat 3s ease-in-out infinite;
+      z-index:10;
+    }
+
+    @keyframes avatarGlow{
+      0%, 100%{
+        box-shadow: 
+          0 15px 50px rgba(138,43,226,0.6), 
+          0 0 80px rgba(138,43,226,0.4),
+          0 0 0 8px rgba(10,10,20,0.3),
+          inset 0 0 30px rgba(138,43,226,0.3);
+      }
+      50%{
+        box-shadow: 
+          0 20px 70px rgba(138,43,226,0.8), 
+          0 0 120px rgba(138,43,226,0.6),
+          0 0 0 8px rgba(10,10,20,0.3),
+          inset 0 0 40px rgba(138,43,226,0.5);
+      }
+    }
+
+    @keyframes avatarFloat{
+      0%, 100%{transform:translateX(-50%) translateY(0px)}
+      50%{transform:translateX(-50%) translateY(-8px)}
+    }
+
+    .avatar{
+      width:130px;
+      height:130px;
+      border-radius:50%;
+      background:linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      overflow:hidden;
+      border:3px solid rgba(255,255,255,0.2);
+    }
+
+    .avatar img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:50%;
+      position:relative;
+      z-index:1;
+    }
+
+    .avatar::after{
+      content:'';
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%, -50%);
+      width:120%;
+      height:120%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(138,43,226,0.3), transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(106,13,173,0.3), transparent 50%);
+      z-index:2;
+      animation:overlayPulse 4s ease-in-out infinite;
+      border-radius:50%;
+    }
+
+    @keyframes overlayPulse{
+      0%, 100%{transform:translate(-50%, -50%) scale(1); opacity:0.6}
+      50%{transform:translate(-50%, -50%) scale(1.05); opacity:0.8}
+    }
+
+    .avatar::before{
+      content:'';
+      position:absolute;
+      top:-50%;
+      left:-50%;
+      width:200%;
+      height:200%;
+      background:linear-gradient(45deg, 
+        transparent, 
+        rgba(255,255,255,0.3), 
+        transparent);
+      animation:avatarShine 3s infinite;
+      z-index:1;
+      pointer-events:none;
+    }
+
+    @keyframes avatarShine{
+      0%{transform:rotate(0deg)}
+      100%{transform:rotate(360deg)}
+    }
+
+    h1{
+      margin:0 0 10px 0;
+      font-family:'Space Grotesk', sans-serif;
+      font-weight:800;
+      font-size:34px;
+      text-align:center;
+      letter-spacing:3px;
+      color:#fff;
+      text-shadow: 
+        0 0 20px rgba(138,43,226,0.8),
+        0 0 40px rgba(138,43,226,0.5),
+        0 4px 8px rgba(0,0,0,0.5);
+      animation:titleSlide 1s ease-out 0.3s both;
+      text-transform:uppercase;
+      position:relative;
+    }
+
+    h1::after{
+      content:'';
+      position:absolute;
+      bottom:-8px;
+      left:50%;
+      transform:translateX(-50%);
+      width:60px;
+      height:3px;
+      background:linear-gradient(90deg, transparent, #8a2be2, transparent);
+      border-radius:2px;
+      box-shadow:0 0 10px rgba(138,43,226,0.8);
+    }
+
+    @keyframes titleSlide{
+      from{opacity:0;transform:translateY(30px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    .handle{
+      display:block;
+      text-align:center;
+      color:#b0b0c0;
+      margin-top:8px;
+      font-size:15px;
+      letter-spacing:1.5px;
+      animation:titleSlide 1s ease-out 0.4s both;
+      font-weight:500;
+    }
+
+    .socials{
+      display:flex;
+      gap:20px;
+      justify-content:center;
+      margin:36px 0 24px 0;
+      animation:titleSlide 1s ease-out 0.5s both;
+    }
+
+    .socials a{
+      width:60px;
+      height:60px;
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      background:rgba(255,255,255,0.05);
+      color:#fff;
+      box-shadow:
+        0 8px 25px rgba(0,0,0,0.4),
+        inset 0 0 20px rgba(138,43,226,0.1);
+      transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border:1px solid rgba(255,255,255,0.1);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .socials a::before{
+      content:'';
+      position:absolute;
+      top:50%;
+      left:50%;
+      width:0;
+      height:0;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(138,43,226,0.4), rgba(75,0,130,0.2));
+      transition:all 0.6s;
+      transform:translate(-50%, -50%);
+    }
+
+    .socials a::after{
+      content:'';
+      position:absolute;
+      inset:-2px;
+      border-radius:18px;
+      padding:2px;
+      background:linear-gradient(135deg, #8a2be2, #4b0082, #6a0dad);
+      -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite:xor;
+      mask-composite:exclude;
+      opacity:0;
+      transition:opacity 0.4s;
+    }
+
+    .socials a:hover::before{
+      width:150%;
+      height:150%;
+    }
+
+    .socials a:hover::after{
+      opacity:1;
+    }
+
+    .socials a:hover{
+      transform:translateY(-12px) scale(1.08) rotateZ(5deg);
+      box-shadow:
+        0 20px 50px rgba(138,43,226,0.5),
+        0 0 40px rgba(138,43,226,0.3),
+        inset 0 0 30px rgba(138,43,226,0.2);
+      background:rgba(138,43,226,0.15);
+    }
+
+    .socials a:active{
+      transform:translateY(-8px) scale(1.05);
+    }
+
+    .socials svg{
+      width:28px;
+      height:28px;
+      position:relative;
+      z-index:1;
+      filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+
+    @media (max-width: 480px){
+      body{padding:16px}
+      .card-wrap{width:100%;max-width:380px;min-height:560px;border-radius:25px}
+      h1{font-size:28px;letter-spacing:2px}
+      .handle{font-size:13px}
+      .avatar-wrap{width:130px;height:130px;top:75px}
+      .avatar{width:110px;height:110px}
+      .card-inner{padding:130px 28px 36px 28px;margin-top:155px}
+      .socials{gap:16px;margin:28px 0 20px 0}
+      .socials a{width:54px;height:54px}
+      .socials svg{width:26px;height:26px}
+    }
+
+    @media (max-width: 380px){
+      .card-wrap{border-radius:22px}
+      h1{font-size:26px}
+      .avatar-wrap{width:120px;height:120px}
+      .avatar{width:100px;height:100px}
+      .socials{gap:14px;flex-wrap:wrap}
+      .socials a{width:52px;height:52px;border-radius:16px}
+    }
+
+    @media (min-width: 768px){
+      .card-wrap{width:450px;min-height:640px}
+      h1{font-size:36px;letter-spacing:4px}
+      .handle{font-size:16px}
+      .avatar-wrap{width:160px;height:160px;top:90px}
+      .avatar{width:138px;height:138px}
+      .card-inner{padding:150px 40px 52px 40px;margin-top:180px}
+      .socials a{width:64px;height:64px}
+      .socials svg{width:30px;height:30px}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none !important;transition:none !important}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-wrap">
+    <div class="hero"></div>
+
+    <div class="avatar-wrap">
+      <div class="avatar">
+        <img src="https://files.oaiusercontent.com/file-8MqJXQGz3jrPo3KwF2PHJX?se=2025-12-06T11%3A55%3A00Z&sp=r&sv=2024-08-04&sr=b&rscc=max-age%3D604800%2C%20immutable%2C%20private&rscd=attachment%3B%20filename%3De9b9a11b-7a96-4b7e-80be-eca5c2bdf99e.webp&sig=TrHGGgjxCCSyDTXrxHoQsOL8kJIkRMNvdxADn0M2jkE%3D" alt="">
+      </div>
+    </div>
+
+    <div class="card-inner">
+      <h1>MADHAV</h1>
+      <span class="handle">@tooxicc_22</span>
+
+      <div class="socials">
+        <a href="https://wa.me/919953230783" target="_blank" title="WhatsApp">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+
+        <a href="https://github.com/20toxicgenius" target="_blank" title="GitHub">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+        </a>
+
+        <a href="https://www.linkedin.com/in/madhav-kumar-thakur-71a324398" target="_blank" title="LinkedIn">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+
+        <a href="https://instagram.com/tooxicc_22" target="_blank" title="Instagram">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
